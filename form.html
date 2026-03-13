@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <style>
+        body{
+            background-color:azure;
+            text-align: center;
+        }
+    </style>
+</head>
+<body >
+    <h2 style="color: darkred;">LOGIN FORM</h2>
+    <form onsubmit="return valid()" style="text-align: center;color:blue;">
+        <label>Username : </label><input type="text" id="username"><br><span id="errusername"></span><br>
+        <label>Regno : </label><input type="number" id="regno"><br><span id="errregno"></span><br>
+        <label>Age : </label><input type="number" id="age"><br><span id="errage"></span><br>
+        <label>Gender :</label>
+        <input type="radio" name="gender" value="Male">Male
+        <input type="radio" name="gender" value="Female">Female<br><span id="errgender"></span><br>
+        <label>DEPT : </label><select id="dept">
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+            <option value="AIDS">AIDS</option>
+        </select><br><span id="errdept"></span><br>
+        <input type="submit">
+    </form>
+
+    <script>
+        function valid(){
+            let flag=true;
+            let username=document.getElementById('username').value.trim();
+            let regno=document.getElementById('regno').value.trim();
+            let age=document.getElementById('age').value;
+            let gender=document.querySelectorAll('input[name="gender"]:checked');
+            let debt=document.getElementById('dept').value;
+
+            document.getElementById('errusername').innerHTML="";
+            document.getElementById('errregno').innerHTML="";
+            document.getElementById('errage').innerHTML="";
+            document.getElementById('errgender').innerHTML="";
+            document.getElementById('errdept').innerHTML="";
+            
+            if(username.length<3){
+                flag=false;
+                document.getElementById('errusername').innerHTML=("please enter more than 3 character");
+            }
+            
+            if(!regno){
+                flag=false;
+                document.getElementById('errregno').innerHTML=("please enter your regno");
+            }
+
+            if(!age){
+                flag=false;
+                documnet.getElementById('errage').innerHTML=("please enter your age");                
+            }
+
+            if(!gender){
+                flag=false;
+                document.getElementById('errgender').innerHTML=("please select your gender");
+            }
+
+            if(!dept){
+                flag=false;
+                document.getElementById('errdept').innerHTML=("please select your department");
+            }
+
+            if(flag){
+                alert("login successfull");
+            }
+            else{
+                alert("login failed");
+            }
+            return flag;
+
+        }
+
+    </script>
+</body>
+</html>
